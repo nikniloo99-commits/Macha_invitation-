@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>برای ماچا 💖</title>
+  <style>
+    :root {
+      --bg: #ffeaf2;
+      --glass: rgba(255, 255, 255, 0.85);
+      --accent: #ff4d6d;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: radial-gradient(circle at top left, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .container {
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      padding: 40px;
+      border-radius: 40px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+      width: 90%;
+      max-width: 450px;
+      transition: all 0.5s ease;
+    }
+
+    h1 { color: #5a189a; margin-bottom: 20px; }
+
+    .btn-group { display: flex; flex-direction: column; gap: 15px; margin-top: 20px; }
+
+    button {
+      padding: 15px 25px;
+      border: none;
+      border-radius: 20px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      background: white;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    button:hover { transform: scale(1.05); }
+
+    .yes-btn { background: var(--accent); color: white; }
+    .no-btn { position: absolute; }
+
+    .hidden { display: none; }
+
+    .fade-in { animation: fadeIn 0.8s forwards; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+
+<div class="container" id="mainCard">
+  <div id="step1">
+    <h1>سلام ماچا عزیزم ✨</h1>
+    <p>میشه یه روز قشنگ رو با هم بگذرونیم؟</p>
+    <div class="btn-group">
+      <button class="yes-btn" onclick="nextStep(2)">آره حتماً 😍</button>
+      <button class="no-btn" id="noBtn" onmouseover="moveNo()">نه 🙈</button>
+    </div>
+  </div>
+
+  <div id="step2" class="hidden fade-in">
+    <h1>کجا بریم بهتره؟ 📍</h1>
+    <div class="btn-group">
+      <button onclick="saveAndNext(2, 'ایستگاه مریم مقدس')">ایستگاه مریم مقدس ⛪</button>
+      <button onclick="saveAndNext(2, 'کافه')">کافه ☕</button>
+      <button onclick="saveAndNext(2, 'ایرانمال')">ایرانمال 🛍️</button>
+      <button onclick="saveAndNext(2, 'ولچرخی')">ولچرخی 🚶‍♀️</button>
+    </div>
+  </div>
+
+  <div id="step3" class="hidden fade-in">
+    <h1>چه ساعتی؟ ⏰</h1>
+    <div class="btn-group">
+      <button onclick="finish('۴ عصر')">۴ عصر</button>
+      <button onclick="finish('۶ عصر')">۶ عصر</button>
+      <button onclick="finish('۸ شب')">۸ شب</button>
+    </div>
+  </div>
+
+  <div id="step4" class="hidden fade-in">
+    <h1>ای جان! 😍</h1>
+    <p id="resultText"></p>
+    <button onclick="location.reload()">دوباره؟</button>
+  </div>
+</div>
+
+<script>
+  let data = { place: '', hour: '' };
+
+  function moveNo() {
+    const b = document.getElementById('noBtn');
+    b.style.left = Math.random() * (window.innerWidth - 100) + 'px';
+    b.style.top = Math.random() * (window.innerHeight - 100) + 'px';
+  }
+
+  function nextStep(s) {
+    document.querySelectorAll('.container > div').forEach(d => d.classList.add('hidden'));
+    document.getElementById('step' + s).classList.remove('hidden');
+  }
+
+  function saveAndNext(step, val) {
+    data.place = val;
+    nextStep(step + 1);
+  }
+
+  function finish(h) {
+    data.hour = h;
+    document.getElementById('step4').classList.remove('hidden');
+    document.getElementById('step3').classList.add('hidden');
+    document.getElementById('resultText').innerText = `قراره با هم بریم ${data.place} ساعت ${data.hour}، خیلی منتظرشم! 💖`;
+  }
+</script>
+</body>
+</html>
+Add index.html
